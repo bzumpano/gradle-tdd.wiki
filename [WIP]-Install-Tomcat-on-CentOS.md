@@ -24,11 +24,7 @@ sudo groupadd tomcat
 ```
 - Agora, crie o usuário `tomcat`. Esse usuário vai pertencer ao grupo `tomcat`, terá a _home_ definida em `/opt/tomcat` (onde será instalado o Tomcat), e com shell definido como `/bin/false` (ninguém poderá fazer login com essa conta):
 ```
-sudo useradd -M -s /bin/nologin -g tomcat -d /opt/tomcat tomcat
-```
-- Agora precisamos criar o diretório `/opt/tomcat` e dar as permissões adequadas:
-```
-sudo mkdir /opt/tomcat
+sudo useradd -g tomcat -d /opt/tomcat tomcat
 ```
 
 ###Instalação
@@ -56,6 +52,7 @@ init.d
 ```
 sudo vi /etc/init.d/tomcat8
 ```
+
 - Copie e cole o código abaixo:
 ```
 #!/bin/bash
@@ -75,8 +72,8 @@ sudo vi /etc/init.d/tomcat8
 ### END INIT INFO
 
 ## Source function library.
-#. /etc/rc.d/init.d/functions
-export JAVA_HOME=/usr/java/default
+. /etc/rc.d/init.d/functions
+export JAVA_HOME=/usr
 export JAVA_OPTS="-Dfile.encoding=UTF-8 \
   -Dnet.sf.ehcache.skipUpdateCheck=true \
   -XX:+UseConcMarkSweepGC \
@@ -133,7 +130,7 @@ stop() {
   else
     echo "Tomcat is not running"
   fi
- 
+
   return 0
 }
 
@@ -160,6 +157,7 @@ status)
 esac    
 exit 0
 ```
+
 - Torne o arquivo executável:
 ```
 sudo chmod +x /etc/init.d/tomcat8
