@@ -1,27 +1,35 @@
-Para esse artigo será usado o Tomcat 8.
+Para esse artigo será usado Java 8, Tomcat 8 e CentOS 6.7.
+
+
 
 Install Java 8
 --
+
 Verifique a versão do Java na máquina com o comando
 ```
 java -version
 ```
-A versão deve ser >= 8. 
+A versão deve ser >= 8.  
+
 Caso não tenha o Java instalado, execute:
 ```
 sudo yum install java
 ```
+
 Após instalar, verifique novamente a versão.
+
 
 
 Install Tomcat 8
 --
 
 ###Criar usuário `tomcat`
+
 - Crie um grupo:
 ```
 sudo groupadd tomcat
 ```
+
 - Agora, crie o usuário `tomcat`. Esse usuário vai pertencer ao grupo `tomcat`, terá a _home_ definida em `/opt/tomcat` (onde será instalado o Tomcat):
 ```
 sudo useradd -g tomcat -d /opt/tomcat tomcat
@@ -35,13 +43,17 @@ Exemplo:
 sudo su - tomcat
 wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.0.33/bin/apache-tomcat-8.0.33.tar.gz
 ```
+
 Extraia o arquivo:
 ```
 sudo tar xvf apache-tomcat-8*tar.gz --strip-components=1
 ```
 
+
+
 init.d
 --
+
 - Para executar o Tomcat como _service_, é necessário criar o arquivo `/etc/init.d/tomcat8`:
 ```
 sudo vi /etc/init.d/tomcat8
@@ -156,18 +168,56 @@ exit 0
 ```
 sudo chmod +x /etc/init.d/tomcat8
 ```
+
 - Configure o Tomcat para inicializar com o sistema:
 ```
 sudo chkconfig tomcat8 on
 ```
+
 - Inicialize o Tomcat com:
 ```
 sudo service tomcat8 start
 ```
 
 
+
+Habilitar acesso externo
+--
+Para liberar acesso externo ao Tomcat, precisamos liberar a porta no `iptables`.  
+Para o exemplo, utilizamos a porta `8080`:
+```
+sudo iptables -I INPUT -p tcp -m tcp --dport 8080 -j ACCEPT
+sudo service iptables save
+```
+
+
+
 Configurar interface de gerenciamento Web
 --
+
+###Adicionar usuário de gerenciamento
+
+Para adicionar um usuário de gerenciamento, edite o arquivo `tomcat-users.xml`:
+```
+sudo vi /opt/tomcat/conf/tomcat-users.xml
+```
+
+Adicione a linha abaixo alterando `[username]` e `[password]` para algum da sua escolha:
+```
+<tomcat-users>
+    <user username="[username]" password="[password]" roles="manager-gui,admin-gui"/>
+</tomcat-users>
+```
+
+Em seguida, reinicie o Tomcat:
+```
+sudo service tomcat8 restart
+```
+
+Assim, você deverá conseguir acessar a interface de gerenciamento com o usuário/senha definido:
+```
+http://<host>:<port>/manager/html
+```
 
 
 --
