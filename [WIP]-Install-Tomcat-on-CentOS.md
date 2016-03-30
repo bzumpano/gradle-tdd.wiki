@@ -17,33 +17,27 @@ Após instalar, verifique novamente a versão.
 Install Tomcat 8
 --
 
-###Criar um usuário `tomcat`
+###Criar usuário `tomcat`
 - Crie um grupo:
 ```
 sudo groupadd tomcat
 ```
-- Agora, crie o usuário `tomcat`. Esse usuário vai pertencer ao grupo `tomcat`, terá a _home_ definida em `/opt/tomcat` (onde será instalado o Tomcat), e com shell definido como `/bin/false` (ninguém poderá fazer login com essa conta):
+- Agora, crie o usuário `tomcat`. Esse usuário vai pertencer ao grupo `tomcat`, terá a _home_ definida em `/opt/tomcat` (onde será instalado o Tomcat):
 ```
 sudo useradd -g tomcat -d /opt/tomcat tomcat
 ```
 
 ###Instalação
-Encontre a versão mais atual do Tomcat 8 na [página oficial](http://tomcat.apache.org/download-80.cgi), copie o link de download e instale usando `wget`.  
+
+Usando o usuário `tomcat, encontre a versão mais atual do Tomcat 8 na [página oficial](http://tomcat.apache.org/download-80.cgi), copie o link de download e instale usando `wget`.  
 Exemplo:
 ```
-cd /opt/tomcat
-sudo wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.0.33/bin/apache-tomcat-8.0.33.tar.gz
+sudo su - tomcat
+wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.0.33/bin/apache-tomcat-8.0.33.tar.gz
 ```
-Extraia o arquivo e dê as permissões adequadas para o usuário `tomcat` no diretório `conf`
+Extraia o arquivo:
 ```
 sudo tar xvf apache-tomcat-8*tar.gz --strip-components=1
-sudo chgrp -R tomcat conf
-sudo chmod g+rwx conf
-sudo chmod g+r conf/*
-```
-Torne o usuário `tomcat` _owner_ dos diretórios `webapps`, `work`, `temp` e `logs`:
-```
-sudo chown -R tomcat webapps/ work/ temp/ logs/
 ```
 
 init.d
