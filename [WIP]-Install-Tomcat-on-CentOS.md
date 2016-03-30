@@ -36,11 +36,11 @@ Encontre a versão mais atual do Tomcat 8 na [página oficial](http://tomcat.apa
 Exemplo:
 ```
 cd /opt/tomcat
-wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.0.33/bin/apache-tomcat-8.0.33.tar.gz
+sudo wget http://ftp.unicamp.br/pub/apache/tomcat/tomcat-8/v8.0.33/bin/apache-tomcat-8.0.33.tar.gz
 ```
 Extraia o arquivo e dê as permissões adequadas para o usuário `tomcat` no diretório `conf`
 ```
-sudo tar xvf apache-tomcat-8*tar.gz
+sudo tar xvf apache-tomcat-8*tar.gz --strip-components=1
 sudo chgrp -R tomcat conf
 sudo chmod g+rwx conf
 sudo chmod g+r conf/*
