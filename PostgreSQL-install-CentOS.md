@@ -1,5 +1,5 @@
 # How-to install PostgreSQL on CentOS
-> Para essa página é usado o PostgreSQL 9.5. Quando for instalar, verifique se existe uma versão mais recente. 
+> Para essa página é usado o PostgreSQL 9.5 e CentOS 6.7. Quando for instalar, verifique se existe uma versão mais recente. 
 
 
 
