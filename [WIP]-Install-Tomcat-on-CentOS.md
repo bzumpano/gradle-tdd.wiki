@@ -202,7 +202,7 @@ Para adicionar um usuário de gerenciamento, edite o arquivo `tomcat-users.xml`:
 sudo vi /opt/tomcat/conf/tomcat-users.xml
 ```
 
-Adicione a linha abaixo alterando `[username]` e `[password]` para algum da sua escolha:
+Adicione a linha dentro da _tag_ `<tomcat-users> alterando `[username]` e `[password]` para algum da sua escolha:
 ```
 <tomcat-users>
     <user username="[username]" password="[password]" roles="manager-gui,admin-gui"/>
