@@ -63,6 +63,9 @@ Liberar acesso remoto
 - No arquivo `/var/lib/pgsql/9.5/data/pg_hba.conf` adicione no local adequado a linha `host    all             all             0.0.0.0/0               md5`
 - Reinicie o PostgreSQL: `sudo service postgresql-9.5 restart` 
 
+> Se o servidor de aplicação (por ex. Tomcat) estiver instalado na mesma máquina, o acesso será por `localhost`, então será necessário também trocar o método de autenticação para `md5` (o _default_ é `ident`).  
+Ex.: Trocar `host    all             all             127.0.0.1/32            ident` por `host    all             all             127.0.0.1/32            md5`
+
 
 
 Inicialização automática
