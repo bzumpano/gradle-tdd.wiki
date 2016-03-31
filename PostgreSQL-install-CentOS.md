@@ -61,7 +61,7 @@ Liberar acesso remoto
 - Entre com o usuário `postgres`: `sudo su - postgres` 
 - No arquivo `/var/lib/pgsql/9.5/data/postgresql.conf` adicione no local adequado a linha `listen_addresses = '*'` (Se necessário, troque o '*' pelos ips que terão acesso) 
 - No arquivo `/var/lib/pgsql/9.5/data/pg_hba.conf` adicione no local adequado a linha `host    all             all             0.0.0.0/0               md5`
-- Reinicie o PostgreSQL: `sudo service postgres-9.5 restart` 
+- Reinicie o PostgreSQL: `sudo service postgresql-9.5 restart` 
 
 
 
